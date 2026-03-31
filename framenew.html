@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Framekart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+  
+  <style>
+body {
+  padding-top: 80px;
+}
+.cart-icon1 {
+  position: relative;
+  cursor: pointer;
+  font-size: 1.6rem;
+  margin-left: 15px;
+}
+.cart-icon1 span {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: crimson;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 7px;
+  font-size: 0.8rem;
+}
+
+.sidebar {
+  position: fixed;
+  right: -400px;
+  top: 0;
+  width: 350px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+  transition: right 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sidebar.open { right: 0; }
+.sidebar-close {
+  text-align: right;
+  padding: 10px 20px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.cart-items { padding: 10px 20px; overflow-y: auto; flex-grow: 1; }
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+.quantity-controls button {
+  border: none;
+  background: lightseagreen;
+  color: #fff;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+}
+.sidebar--footer {
+  padding: 15px 20px;
+  border-top: 1px solid #ddd;
+  background: #f9f9f9;
+}
+.checkout-btn {
+  width: 100%;
+  background: lightseagreen;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 1.1rem;
+}
+.btn {
+  background:lightseagreen;
+  padding: 5px 10px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  margin-left: 90px;
+  
+}
+.footer {
+  background: #11292e;
+  color: white;
+  font-size: 14px;
+}
+
+.footer h5 {
+  color: #f1c40f;
+  margin-bottom: 15px;
+}
+
+.footer a {
+  color: #dcdcdc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer a:hover {
+  color: #f1c40f;
+  text-decoration: underline;
+}
+
+.footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+.footer li {
+  margin-bottom: 8px;
+}
+
+.footer .social-icons a {
+  color: white;
+  font-size: 1.3rem;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.footer .social-icons a:hover {
+  color: #f1c40f;
+}
+
+.footer hr {
+  border-top: 1px solid #555;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+  </style>
+</head>
+<body>
+  
+  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#"><span class="text-warning"><img src="frame_photos/framelogo-removebg-preview.png">Frame</span>kart</a></i>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="frame.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="framenew.html">New</a></li>
+          <li class="nav-item"><a class="nav-link" href="framedesign.html">Designs</a></li>
+          <li class="nav-item"><a class="nav-link" href="framesize.html">Size & Rates</a></li>
+          <li class="nav-item"><a class="nav-link" href="frameabout.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="framecontact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <a class="nav-link" href="framelogin.html">Login</a>
+          <a class="nav-link" href="#">Register</a>
+          <div class="cart-icon1" id="cart-btn">
+            <i class="bi bi-cart3"></i>
+            <span id="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-close"><i class="bi bi-x"></i></div>
+    <div class="cart-menu">
+      <h4 class="text-center mb-3">🛒 My Cart</h4>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div class="sidebar--footer">
+      <div class="d-flex justify-content-between mb-2">
+        <h5>Total:</h5>
+        <div id="cart-total">₹0.00</div>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+ <div class="head" style="font-size: 40px;font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;margin-left: 650px;">Birthday Frames</div>
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b1.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Calender Modal Frame</h5>
+            <p class="card-text price">₹1200</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b2.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Normal Birthday Frame</h5>
+            <p class="card-text price">₹1300</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b3.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Designed Birthday Frame</h5>
+            <p class="card-text price">₹1500</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b4.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Birthday Designed Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b5.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Cycle Layout Frame</h5>
+            <p class="card-text price">₹1700</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b6.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b7.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b8.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b9.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Cycle Layout Frame</h5>
+            <p class="card-text price">₹1700</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b10.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b11.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b12.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b13.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Cycle Layout Frame</h5>
+            <p class="card-text price">₹1700</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b14.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b15.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b16.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b17.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Cycle Layout Frame</h5>
+            <p class="card-text price">₹1700</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b18.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b19.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b20.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="head" style="font-size: 40px;font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;margin-left: 650px;">Wedding Frames</div>
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b21.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Cycle Layout Frame</h5>
+            <p class="card-text price">₹1700</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b23.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b24.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b25.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b26.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Cycle Layout Frame</h5>
+            <p class="card-text price">₹1700</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b27.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b34.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b29.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b30.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Cycle Layout Frame</h5>
+            <p class="card-text price">₹1700</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b31.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b32.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b33.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="head" style="font-size: 40px;font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;margin-left: 650px;">Collage Frames</div>
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b41.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Cycle Layout Frame</h5>
+            <p class="card-text price">₹1700</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b42.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b43.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b44.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b48.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Cycle Layout Frame</h5>
+            <p class="card-text price">₹1700</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b45.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b46.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b47.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b49.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Cycle Layout Frame</h5>
+            <p class="card-text price">₹1700</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b50.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+   <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b53.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="col-md-3">
+        <div class="card product-item">
+          <img src="frame_photos/b52.webp" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Combo Frame</h5>
+            <p class="card-text price">₹1900</p>
+            <button class="btn add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer mt-5">
+  <div class="container py-5">
+    <div class="row">
+      
+      
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">About Framekart</h5>
+        <p style="color:#dcdcdc;">
+          Framekart brings your memories to life with handcrafted photo frames,
+          custom wood designs, and elegant décor pieces. Every frame is made
+          with care and creativity.
+        </p>
+      </div>
+
+      
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">Store Details</h5>
+        <ul class="list-unstyled text-light">
+          <li><i class="bi bi-geo-alt-fill text-warning"></i> 24B, Main Road, Anna Nagar, Chennai</li>
+          <li><i class="bi bi-telephone-fill text-warning"></i> +91 7708890157</li>
+          <li><i class="bi bi-envelope-fill text-warning"></i> <a href="mailto:sasivenkat657@gmail.com">framekart@gmail.com</a></li>
+          <li><i class="bi bi-clock-fill text-warning"></i> Mon–Sat: 9:00 AM – 8:00 PM</li>
+          <li><i class="bi bi-shop text-warning"></i> Sunday: 10:00 AM – 6:00 PM</li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="frame.html">Home</a></li>
+          <li><a href="framedesign.html">Designs</a></li>
+          <li><a href="framesize.html">Size & Rates</a></li>
+          <li><a href="frameabout.html">About Us</a></li>
+          <li><a href="framecontact.html">Contact</a></li>
+          <li><a href="framepolicy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">Customer Support</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Shipping & Delivery</a></li>
+          <li><a href="#">Return & Refund Policy</a></li>
+          <li><a href="#">Order Tracking</a></li>
+          <li><a href="#">Payment Options</a></li>
+        </ul>
+        <div class="social-icons mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-whatsapp"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="text-light" />
+    <div class="text-center">
+      <p class="mb-0">&copy; 2025 <strong>FrameKart</strong> | All Rights Reserved.</p>
+      <small>Designed & Developed by Framekart Web Team</small>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let cart = JSON.parse(localStorage.getItem("frame_cart")) || [];
+
+      const sidebar = document.getElementById("sidebar");
+      const cartBtn = document.getElementById("cart-btn");
+      const cartCount = document.getElementById("cart-count");
+      const cartItemsDiv = document.getElementById("cart-items");
+      const cartTotal = document.getElementById("cart-total");
+
+      // Add to Cart button
+      document.querySelectorAll(".add-to-cart").forEach((btn, index) => {
+        btn.addEventListener("click", () => {
+          const name = document.querySelectorAll(".card-title")[index].textContent;
+          const price = parseFloat(document.querySelectorAll(".price")[index].textContent.replace("₹", ""));
+          const existing = cart.find(item => item.name === name);
+          if (existing) existing.qty++;
+          else cart.push({ name, price, qty: 1 });
+          saveCart();
+        });
+      });
+
+      function saveCart() {
+        localStorage.setItem("frame_cart", JSON.stringify(cart));
+        updateCart();
+      }
+
+      function updateCart() {
+        cartItemsDiv.innerHTML = "";
+        let total = 0;
+        cart.forEach((item, i) => {
+          total += item.price * item.qty;
+          const div = document.createElement("div");
+          div.classList.add("cart-item");
+          div.innerHTML = `
+            <div>
+              <strong>${item.name}</strong>
+              <div class="quantity-controls mt-1">
+                <button onclick="changeQty(${i}, -1)">-</button>
+                <span class="mx-2">${item.qty}</span>
+                <button onclick="changeQty(${i}, 1)">+</button>
+              </div>
+            </div>
+            <div>
+              ₹${item.price * item.qty}
+              <button onclick="removeItem(${i})" class="btn btn-sm text-danger"><i class="bi bi-trash"></i></button>
+            </div>
+          `;
+          cartItemsDiv.appendChild(div);
+        });
+        cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+        cartTotal.textContent = "₹" + total.toFixed(2);
+      }
+
+      window.changeQty = (i, delta) => {
+        cart[i].qty += delta;
+        if (cart[i].qty <= 0) cart.splice(i, 1);
+        saveCart();
+      };
+
+      window.removeItem = (i) => {
+        cart.splice(i, 1);
+        saveCart();
+      };
+
+      // Sidebar toggle
+      cartBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      document.querySelector(".sidebar-close").addEventListener("click", () => sidebar.classList.remove("open"));
+
+      // Checkout button
+      document.getElementById("checkout-btn").addEventListener("click", () => {
+        if (cart.length === 0) {
+          alert("Your cart is empty!");
+          return;
+        }
+        saveCart();
+        window.location.href = "framecheckout.html";
+      });
+
+      updateCart();
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+
+*{
+  margin: 0;
+  padding: 0;
+  font-family: montserrat;
+}
+body{
+    background: f1fbff;
+}
+
+.section-padding{
+    padding: 100px 0;
+}
+
+.carousel-item{
+    height: 100vh;
+    min-height: 300px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.carousel-caption{
+    bottom: 220px;
+    z-index: 2;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.carousel-caption h5{
+    font-size: 45px;
+    text-transform: unset;
+    letter-spacing: 2px;
+    margin-top: 25px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+.carousel-caption p{
+    width: 60%;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.carousel-inner::before{
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+.navbar-nav a{
+    font-size: 15px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+.navbar-light .navbar-brand{
+color: #000;
+font-size: 25px;
+text-transform: uppercase;
+font-weight: 700;
+letter-spacing: 2px;
+}
+.navbar-light .navbar-brand:focus,
+.navbar-light .navbar-brand:hover{
+    color: #000;
+}
+.navbar-light .navbar-nav .navbar-link{
+    color: #000;
+}
+.w-100{
+    height: 100vh;
+}
+.title{
+    font-size: 50px;
+    font-weight: 500;
+    margin-left: 600px;
+}
+.cart-icon{
+  display: flex;
+  padding: 0px 10px;
+  border-radius: 5px;
+  cursor:pointer;
+  margin-right: 20px;
+  background: rgb(144, 174, 197);
+}
+.cart-icon1{
+  display: flex;
+  padding: 5px;
+  border-radius: 5px;
+  cursor:pointer;
+  margin-right: 20px;
+  background: rgb(144, 174, 197);
+}
+
+
+.cart-icon1 span{
+  background-color: #80cbdd;
+  color:  rgb(6, 64, 108);
+  padding: 2px 2px;
+  border-radius: 50%;
+ font-size: 15px;
+ font-weight: 300;
+ display: flex;
+ 
+ position: absolute;
+ margin-left:17px;
+ margin-top: -16px;
+}
+.sidebar {
+  width: 300px;
+  height: 100%;
+  position: fixed;
+  top: 50px;
+  right: -300px;
+  
+ 
+  background: #fff;
+  box-shadow: -4px 0 6px rgba(0, 0, 0, 0.1);
+  transition: right 0.3s ease-in-out;
+  z-index: 1000;
+  padding: 20px;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+ 
+}
+.sidebar.open{
+  right: 0;
+}
+.sidebar-close{
+  position: absolute;
+  right: 20px;
+  
+  cursor: pointer;
+
+}
+.cart-tems{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  top:1rem;
+
+}
+.cart-tems{
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 5px;
+  border-radius: 5px;
+  color: #ccc;
+  border: 1px solid ;
+}
+.sidebar--footer{
+  position: absolute;
+  bottom: 100px;
+  width: 80%;
+}
+.total--amount{
+  display: flex;
+  align-items: center;
+  justify-content:space-between;
+  border: 2px solid;
+  border-radius: 5px;
+  padding: 15px 10px;
+}
+.cart-total{
+  font-size: 16px;
+  color: #ccc;
+  font-weight: 400;
+}
+.checkout-btn{
+  width: 100%;
+  margin-top: 2rem;
+  background: #768184;
+  color: #050505;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.card1{
+    margin-left: 125px;
+    display: inline-block;
+    
+}
+
+.card2{
+    display: inline-block;
+    margin-left: 150px;
+  
+}
+
+.card3{
+     display: inline-block;
+    margin-left: 150px;
+}
+.card-body{
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+}
+.card-title{
+  margin-left: 60px;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+   font-weight: 300;
+}
+.card-text{
+  margin-left: 110px;
+  font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-weight: 100;
+}
+
+
+.contact {
+      background: #ecf0f1;
+      padding: 60px 80px;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 30px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .contact form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact input, .contact textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .contact button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .contact button:hover {
+      background: #f1c40f;
+      color: black;
+    }
+
+
+.footer {
+  background: #11292e;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 14px;
+}
+.footer a {
+  color: #fff;
+  text-decoration: underline;
+}

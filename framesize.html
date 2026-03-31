@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Framekart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+  
+  <style>
+body {
+      padding-top: 80px;
+}
+.card{
+    display:inline-block;
+    margin-left: 75px;
+}
+.head{
+    display: inline-block;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 500;
+    font-size: 50px;
+    margin-left: 650px;
+
+}
+.table1{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-weight: 300;
+  font-size: 25px;
+}
+.scroll{
+    color: aqua;
+    font-size: 25px;
+    font-weight: 500;
+}
+.cart-icon1 {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.6rem;
+      margin-left: 15px;
+}
+
+.cart-icon1 span {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: crimson;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 7px;
+      font-size: 0.8rem;
+}
+    
+.sidebar {
+      position: fixed;
+      right: -400px;
+      top: 0;
+      width: 350px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+      transition: right 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+}
+.sidebar.open { right: 0; }
+.sidebar-close {
+      text-align: right;
+      padding: 10px 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+}
+.cart-items { padding: 10px 20px; overflow-y: auto; flex-grow: 1; }
+.cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+}
+.quantity-controls button {
+      border: none;
+      background: lightseagreen;
+      color: #fff;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+}
+.sidebar--footer {
+      padding: 15px 20px;
+      border-top: 1px solid #ddd;
+      background: #f9f9f9;
+}
+.checkout-btn {
+      width: 100%;
+      background: lightseagreen;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 1.1rem;
+}
+.contact {
+      background: #ecf0f1;
+      padding: 60px 80px;
+      text-align: center;
+}
+
+
+.footer {
+  background: #11292e;
+  color: white;
+  font-size: 14px;
+}
+
+.footer h5 {
+  color: #f1c40f;
+  margin-bottom: 15px;
+}
+
+.footer a {
+  color: #dcdcdc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer a:hover {
+  color: #f1c40f;
+  text-decoration: underline;
+}
+
+.footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+.footer li {
+  margin-bottom: 8px;
+}
+
+.footer .social-icons a {
+  color: white;
+  font-size: 1.3rem;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.footer .social-icons a:hover {
+  color: #f1c40f;
+}
+
+.footer hr {
+  border-top: 1px solid #555;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+  </style>
+</head>
+<body>
+  
+  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#"><span class="text-warning"><img src="frame_photos/framelogo-removebg-preview.png">Frame</span>kart</a></i>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="frame.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="framenew.html">New</a></li>
+          <li class="nav-item"><a class="nav-link" href="framedesign.html">Designs</a></li>
+          <li class="nav-item"><a class="nav-link" href="framesize.html">Size & Rates</a></li>
+          <li class="nav-item"><a class="nav-link" href="frameabout.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="framecontact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <a class="nav-link" href="framelogin.html">Login</a>
+          <a class="nav-link" href="fra">Register</a>
+          <div class="cart-icon1">
+            <i class="bi bi-cart3"></i>
+            <span id="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+
+  <!-- Sidebar Cart -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-close"><i class="bi bi-x"></i></div>
+    <div class="cart-menu">
+      <h4 class="text-center mb-3">🛒 My Cart</h4>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div class="sidebar--footer">
+      <div class="d-flex justify-content-between mb-2">
+        <h5>Total:</h5>
+        <div id="cart-total">₹0.00</div>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+<div class="head">Size & Rates</div><br><br>
+
+<div class="container mt-4">
+    <table class="table table-responsive table-bordered border-dark table-hover text-center text-capitalize">
+        
+            <tr class="table-dark table-active text-uppercase text-white">
+                <th>S.No</th>
+                <th>Size</th>
+                <th>Premium Design Rate</th>
+                <th>Customized Design Rate</th>
+                
+            </tr>
+            <tr>
+                <td class="table1">1</td>
+                <td class="table1">4 x 6</td>
+                <td class="table1">₹600</td>
+                <td class="table1">₹800</td>
+            </tr>
+            <tr>
+                <td class="table1">2</td>
+                <td class="table1">4 x 12</td>
+                <td class="table1">₹800</td>
+                <td class="table1">₹1000</td>
+            </tr>
+            <tr>
+                <td class="table1">3</td>
+                <td class="table1">5 x 5</td>
+                <td class="table1">₹900</td>
+                <td class="table1">₹1100</td>
+            </tr>
+            <tr>
+                <td class="table1">4</td>
+                <td class="table1">5 x 7</td>
+                <td class="table1">₹1000</td>
+                <td class="table1">₹1200</td>
+            </tr>
+            <tr>
+                <td class="table1">5</td>
+                <td class="table1">7 x 7</td>
+                <td class="table1">₹1300</td>
+                <td class="table1">₹1500</td>
+            </tr>
+            <tr>
+                <td class="table1">6</td>
+                <td class="table1">8 x 8</td>
+                <td class="table1">₹1500</td>
+                <td class="table1">₹1700</td>
+            </tr>
+            <tr>
+                <td class="table1">7</td>
+                <td class="table1">8 x 10</td>
+                <td class="table1">₹1800</td>
+                <td class="table1">₹2000</td>
+            </tr>
+            <tr>
+                <td class="table1">8</td>
+                <td class="table1">9 x 12</td>
+                <td class="table1">₹2100</td>
+                <td class="table1">₹2500</td>
+            </tr>
+            <tr>
+                <td class="table1">9</td>
+                <td class="table1">10 x 13</td>
+                <td class="table1">₹2500</td>
+                <td class="table1">₹2800</td>
+            </tr>
+            <tr>
+                <td class="table1">10</td>
+                <td class="table1">10 x 20</td>
+                <td class="table1">₹3000</td>
+                <td class="table1">₹3500</td>
+            </tr>
+            <tr>
+                <td class="table1">11</td>
+                <td class="table1">11 x 14</td>
+                <td class="table1">₹3400</td>
+                <td class="table1">₹3800</td>
+            </tr>
+            <tr>
+                <td class="table1">12</td>
+                <td class="table1">11 x 17</td>
+                <td class="table1">₹4200</td>
+                <td class="table1">₹4700</td>
+            </tr>
+            <tr>
+                <td class="table1">13</td>
+                <td class="table1">12 x 16</td>
+                <td class="table1">₹4600</td>
+                <td class="table1">₹5000</td>
+            </tr>
+            <tr>
+                <td class="table1">14</td>
+                <td class="table1">12 x 18</td>
+                <td class="table1">₹5100</td>
+                <td class="table1">₹5500</td>
+            </tr>
+            <tr>
+                <td class="table1">15</td>
+                <td class="table1">16 x 20</td>
+                <td class="table1">₹6000</td>
+                <td class="table1">₹6400</td>
+            </tr>
+            <tr>
+                <td class="table1">16</td>
+                <td class="table1">18 x 24</td>
+                <td class="table1">₹6700</td>
+                <td class="table1">₹7000</td>
+            </tr>
+            <tr>
+                <td class="table1">17</td>
+                <td class="table1">20 x 24</td>
+                <td class="table1">₹7000</td>
+                <td class="table1">₹7500</td>
+            </tr>
+            <tr>
+                <td class="table1">18</td>
+                <td class="table1">20 x 28</td>
+                <td class="table1">₹7400</td>
+                <td class="table1">₹8000</td>
+            </tr>
+            
+        
+        </table>
+</div><br>
+
+
+<div class="scroll">
+ <marquee behavior="scroll" direction="right" scrollamount="25">Get a free 7×10 frame on purchase of photo frames worth over ₹5000 on the occasion of Diwali</marquee>
+</div><br>
+
+
+
+
+  <script>
+$(document).ready(function () {
+  // Initialize the toast
+  const toastEl = $('#liveToast');
+  const toast = new bootstrap.Toast(toastEl[0]);
+
+  // Show toast when button is clicked
+  $('#addToCartBtn').on('click', function () {
+    toast.show();
+  });
+});
+</script>
+
+  <!-- JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let cart = JSON.parse(localStorage.getItem("frame_cart")) || [];
+
+      const sidebar = document.getElementById("sidebar");
+      const cartCount = document.getElementById("cart-count");
+      const cartItemsDiv = document.getElementById("cart-items");
+      const cartTotal = document.getElementById("cart-total");
+
+      // Add to Cart
+      document.querySelectorAll(".add-to-cart").forEach((btn, index) => {
+        btn.addEventListener("click", () => {
+          const name = document.querySelectorAll(".card-title")[index].textContent;
+          const price = parseFloat(document.querySelectorAll(".price")[index].textContent.replace("₹", ""));
+          const existing = cart.find((item) => item.name === name);
+          if (existing) existing.qty++;
+          else cart.push({ name, price, qty: 1 });
+          saveCart();
+        });
+      });
+
+      function saveCart() {
+        localStorage.setItem("frame_cart", JSON.stringify(cart));
+        updateCart();
+      }
+
+      function updateCart() {
+        cartItemsDiv.innerHTML = "";
+        let total = 0;
+        cart.forEach((item, i) => {
+          total += item.price * item.qty;
+          const div = document.createElement("div");
+          div.classList.add("cart-item");
+          div.innerHTML = `
+            <div>
+              <strong>${item.name}</strong>
+              <div class="quantity-controls mt-1">
+                <button onclick="changeQty(${i}, -1)">-</button>
+                <span class="mx-2">${item.qty}</span>
+                <button onclick="changeQty(${i}, 1)">+</button>
+              </div>
+            </div>
+            <div>
+              ₹${item.price * item.qty}
+              <button onclick="removeItem(${i})" class="btn btn-sm text-danger"><i class="bi bi-trash"></i></button>
+            </div>
+          `;
+          cartItemsDiv.appendChild(div);
+        });
+        cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+        cartTotal.textContent = "₹" + total.toFixed(2);
+      }
+
+      window.changeQty = (i, delta) => {
+        cart[i].qty += delta;
+        if (cart[i].qty <= 0) cart.splice(i, 1);
+        saveCart();
+      };
+
+      window.removeItem = (i) => {
+        cart.splice(i, 1);
+        saveCart();
+      };
+
+      document.querySelector(".cart-icon1").addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+      });
+
+      document.querySelector(".sidebar-close").addEventListener("click", () => {
+        sidebar.classList.remove("open");
+      });
+
+      // Checkout
+      document.getElementById("checkout-btn").addEventListener("click", () => {
+        saveCart();
+        window.location.href = "framecheckout.html";
+      });
+
+      updateCart();
+    });
+  </script>
+  </section>
+<footer class="footer mt-5">
+  <div class="container py-5">
+    <div class="row">
+      
+      
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">About Framekart</h5>
+        <p style="color:#dcdcdc;">
+          Framekart brings your memories to life with handcrafted photo frames,
+          custom wood designs, and elegant décor pieces. Every frame is made
+          with care and creativity.
+        </p>
+      </div>
+
+      
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">Store Details</h5>
+        <ul class="list-unstyled text-light">
+          <li><i class="bi bi-geo-alt-fill text-warning"></i> 24B, Main Road, Anna Nagar, Chennai</li>
+          <li><i class="bi bi-telephone-fill text-warning"></i> +91 7708890157</li>
+          <li><i class="bi bi-envelope-fill text-warning"></i> <a href="mailto:sasivenkat657@gmail.com">framekart@gmail.com</a></li>
+          <li><i class="bi bi-clock-fill text-warning"></i> Mon–Sat: 9:00 AM – 8:00 PM</li>
+          <li><i class="bi bi-shop text-warning"></i> Sunday: 10:00 AM – 6:00 PM</li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="frame.html">Home</a></li>
+          <li><a href="framedesign.html">Designs</a></li>
+          <li><a href="framesize.html">Size & Rates</a></li>
+          <li><a href="frameabout.html">About Us</a></li>
+          <li><a href="framecontact.html">Contact</a></li>
+          <li><a href="framepolicy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">Customer Support</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Shipping & Delivery</a></li>
+          <li><a href="#">Return & Refund Policy</a></li>
+          <li><a href="#">Order Tracking</a></li>
+          <li><a href="#">Payment Options</a></li>
+        </ul>
+        <div class="social-icons mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-whatsapp"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="text-light" />
+    <div class="text-center">
+      <p class="mb-0">&copy; 2025 <strong>FrameKart</strong> | All Rights Reserved.</p>
+      <small>Designed & Developed by Framekart Web Team</small>
+    </div>
+  </div>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

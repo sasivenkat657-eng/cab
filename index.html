@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Framekart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+  
+  <style>
+body {
+      padding-top: 80px;
+}
+.cart-icon1 {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.6rem;
+      margin-left: 15px;
+}
+.carousel-item{
+    height: 100vh;
+    min-height: 300px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.carousel-caption{
+    bottom: 220px;
+    z-index: 2;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.carousel-caption h5{
+    font-size: 45px;
+    text-transform: unset;
+    letter-spacing: 2px;
+    margin-top: 25px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+.carousel-caption p{
+    width: 60%;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.carousel-inner::before{
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+.cart-icon1 span {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: crimson;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 7px;
+      font-size: 0.8rem;
+}
+    
+.sidebar {
+      position: fixed;
+      right: -400px;
+      top: 0;
+      width: 350px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+      transition: right 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+}
+.sidebar.open { right: 0; }
+.sidebar-close {
+      text-align: right;
+      padding: 10px 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+}
+.cart-items { padding: 10px 20px; overflow-y: auto; flex-grow: 1; }
+.cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+}
+.quantity-controls button {
+      border: none;
+      background: lightseagreen;
+      color: #fff;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+}
+.sidebar--footer {
+      padding: 15px 20px;
+      border-top: 1px solid #ddd;
+      background: #f9f9f9;
+}
+.checkout-btn {
+      width: 100%;
+      background: lightseagreen;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 1.1rem;
+}
+.contact {
+      background: #ecf0f1;
+      padding: 60px 80px;
+      text-align: center;
+}
+.card1{
+    margin-left: 50px;
+}
+.card1 img{
+  border-radius: 20px;
+ 
+}
+
+.card2{
+   
+    margin-left: 160px;
+    width: 100%;
+   max-width: 1200px;
+    height: 100%;
+    min-height: 500px;
+    max-height: 500px;
+}
+.card2 img{
+  border-radius: 20px;
+ 
+}
+
+.card3{
+ 
+    margin-left: 150px;
+      width: 100%;
+   max-width: 1200px;
+    height: 100%;
+    min-height: 500px;
+    max-height: 500px;
+}
+.card3 img{
+  border-radius: 20px;
+ 
+}
+
+.contact h2 {
+      font-size: 30px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+}
+
+.contact form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+}
+
+.contact input, .contact textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+}
+
+.contact button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+}
+
+.contact button:hover {
+      background: #f1c40f;
+      color: black;
+}
+
+
+.footer {
+  background: #11292e;
+  color: white;
+  font-size: 14px;
+}
+
+.footer h5 {
+  color: #f1c40f;
+  margin-bottom: 15px;
+}
+.card1 a{
+  color: #fff;
+  text-decoration: none;
+  
+}
+.card1 a:hover{
+  color: #22c31d;
+  text-decoration: none;
+}
+.card2 a{
+  color: #fff;
+  text-decoration: none;
+  
+}
+.card2 a:hover{
+  color: #22c31d;
+  text-decoration: none;
+}
+.card3 a{
+  color: #fff;
+  text-decoration: none;
+  
+}
+.card3 a:hover{
+  color: #22c31d;
+  text-decoration: none;
+}
+.footer a {
+  color: #dcdcdc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer a:hover {
+  color: #f1c40f;
+  text-decoration: underline;
+}
+
+.footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+.footer li {
+  margin-bottom: 8px;
+}
+
+.footer .social-icons a {
+  color: white;
+  font-size: 1.3rem;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.footer .social-icons a:hover {
+  color: #f1c40f;
+}
+
+.footer hr {
+  border-top: 1px solid #555;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+  </style>
+</head>
+<body>
+  
+  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#"><span class="text-warning"> <img src="frame_photos/framelogo-removebg-preview.png">Frame</span>kart</a></i>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="frame.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="framenew.html">New</a></li>
+          <li class="nav-item"><a class="nav-link" href="framedesign.html">Designs</a></li>
+          <li class="nav-item"><a class="nav-link" href="framesize.html">Size & Rates</a></li>
+          <li class="nav-item"><a class="nav-link" href="frameabout.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="framecontact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <a class="nav-link" href="framelogin.html">Login</a>
+          <a class="nav-link" href="frameregister.html">Register</a>
+          <div class="cart-icon1">
+            <i class="bi bi-cart3"></i>
+            <span id="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="carouselExampleCaptions" class="carousel slide">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="frame_photos/slide11.jpg" class="d-block w-100" alt="...">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Designer Table Top Frame</h5>
+        <p></p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="frame_photos/slide2.jpg" class="d-block w-100" alt="...">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Customized Designs</h5>
+       
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="frame_photos/slide3.jpg" class="d-block w-100" alt="...">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Combo Frames</h5>
+        <p></p>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+  <!-- Sidebar Cart -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-close"><i class="bi bi-x"></i></div>
+    <div class="cart-menu">
+      <h4 class="text-center mb-3">🛒 My Cart</h4>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div class="sidebar--footer">
+      <div class="d-flex justify-content-between mb-2">
+        <h5>Total:</h5>
+        <div id="cart-total">₹0.00</div>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Frames -->
+   <section>
+  <div class="container mt-5">
+    <h2 class="text-center mb-5">Photo Frames</h2>
+  
+        <div class="card1">
+          <img src="frame_photos/page3.webp" class="card-img-top" alt="Premium Frame">
+          <div class="card-body text-center">
+            <h5 class="card-title">Premium Photo Frame</h5>
+            <button class="btn btn-success add-to-cart"><a href="framewedding.html">View</a></button>
+          </div>
+        </div>
+      </section><br><br>
+
+      <section>
+  
+  
+        <div class="card2" style="width: 100%;max-width: 1200px;height: 500px;min-height: 500px;">
+          <img src="frame_photos/desk3.jpg" class="card-img-top" alt="Premium Frame">
+          <div class="card-body text-center">
+            <h5 class="card-title">Premium Photo Frame</h5>
+            <button class="btn btn-success add-to-cart" ><a href="framewedding.html">View</button></a>
+          </div>
+        </div>
+      </section><br><br><br><br><br><br><br><br>
+
+      <section>
+  
+  
+        <div class="card3">
+          <img src="frame_photos/music6.jpg" class="card-img-top" alt="Premium Frame">
+          <div class="card-body text-center">
+            <h5 class="card-title">Premium Photo Frame</h5>
+            <button class="btn btn-success add-to-cart"><a href="framewedding.html">View</a></button>
+          </div>
+        </div>
+      </section><br><br><br><br>
+      
+
+    <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  
+ 
+<footer class="footer mt-5">
+  <div class="container py-5">
+    <div class="row">
+      
+      
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">About Framekart</h5>
+        <p style="color:#dcdcdc;">
+          Framekart brings your memories to life with handcrafted photo frames,
+          custom wood designs, and elegant décor pieces. Every frame is made
+          with care and creativity.
+        </p>
+      </div>
+
+      
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">Store Details</h5>
+        <ul class="list-unstyled text-light">
+          <li><i class="bi bi-geo-alt-fill text-warning"></i> 24B, Main Road, Anna Nagar, Chennai</li>
+          <li><i class="bi bi-telephone-fill text-warning"></i> +91 7708890157</li>
+          <li><i class="bi bi-envelope-fill text-warning"></i> <a href="mailto:sasivenkat657@gmail.com">framekart@gmail.com</a></li>
+          <li><i class="bi bi-clock-fill text-warning"></i> Mon–Sat: 9:00 AM – 8:00 PM</li>
+          <li><i class="bi bi-shop text-warning"></i> Sunday: 10:00 AM – 6:00 PM</li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="frame.html">Home</a></li>
+          <li><a href="framedesign.html">Designs</a></li>
+          <li><a href="framesize.html">Size & Rates</a></li>
+          <li><a href="frameabout.html">About Us</a></li>
+          <li><a href="framecontact.html">Contact</a></li>
+          <li><a href="framepolicy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h5 class="text-warning">Customer Support</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Shipping & Delivery</a></li>
+          <li><a href="#">Return & Refund Policy</a></li>
+          <li><a href="#">Order Tracking</a></li>
+          <li><a href="#">Payment Options</a></li>
+        </ul>
+        <div class="social-icons mt-3">
+          <a href=""><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-whatsapp"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="text-light" />
+    <div class="text-center">
+      <p class="mb-0">&copy; 2025 <strong>FrameKart</strong> | All Rights Reserved.</p>
+      <small>Designed & Developed by Framekart Web Team</small>
+    </div>
+  </div>
+</footer>
+
+
+   <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let cart = JSON.parse(localStorage.getItem("frame_cart")) || [];
+
+      const sidebar = document.getElementById("sidebar");
+      const cartBtn = document.getElementById("cart-btn");
+      const cartCount = document.getElementById("cart-count");
+      const cartItemsDiv = document.getElementById("cart-items");
+      const cartTotal = document.getElementById("cart-total");
+
+      // Add to Cart button
+      document.querySelectorAll(".add-to-cart").forEach((btn, index) => {
+        btn.addEventListener("click", () => {
+          const name = document.querySelectorAll(".card-title")[index].textContent;
+          const price = parseFloat(document.querySelectorAll(".price")[index].textContent.replace("₹", ""));
+          const existing = cart.find(item => item.name === name);
+          if (existing) existing.qty++;
+          else cart.push({ name, price, qty: 1 });
+          saveCart();
+        });
+      });
+
+      function saveCart() {
+        localStorage.setItem("frame_cart", JSON.stringify(cart));
+        updateCart();
+      }
+
+      function updateCart() {
+        cartItemsDiv.innerHTML = "";
+        let total = 0;
+        cart.forEach((item, i) => {
+          total += item.price * item.qty;
+          const div = document.createElement("div");
+          div.classList.add("cart-item");
+          div.innerHTML = `
+            <div>
+              <strong>${item.name}</strong>
+              <div class="quantity-controls mt-1">
+                <button onclick="changeQty(${i}, -1)">-</button>
+                <span class="mx-2">${item.qty}</span>
+                <button onclick="changeQty(${i}, 1)">+</button>
+              </div>
+            </div>
+            <div>
+              ₹${item.price * item.qty}
+              <button onclick="removeItem(${i})" class="btn btn-sm text-danger"><i class="bi bi-trash"></i></button>
+            </div>
+          `;
+          cartItemsDiv.appendChild(div);
+        });
+        cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+        cartTotal.textContent = "₹" + total.toFixed(2);
+      }
+
+      window.changeQty = (i, delta) => {
+        cart[i].qty += delta;
+        if (cart[i].qty <= 0) cart.splice(i, 1);
+        saveCart();
+      };
+
+      window.removeItem = (i) => {
+        cart.splice(i, 1);
+        saveCart();
+      };
+
+      // Sidebar toggle
+      cartBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      document.querySelector(".sidebar-close").addEventListener("click", () => sidebar.classList.remove("open"));
+
+      // Checkout button
+      document.getElementById("checkout-btn").addEventListener("click", () => {
+        if (cart.length === 0) {
+          alert("Your cart is empty!");
+          return;
+        }
+        saveCart();
+        window.location.href = "framecheckout.html";
+      });
+
+      updateCart();
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
